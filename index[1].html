@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadSide Care - 24/7 Emergency Assistance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-car-crash"></i>
+                <span>RoadSide Care</span>
+            </div>
+            <nav class="nav-buttons">
+                <button class="btn btn-primary" id="getHelpBtn">
+                    <i class="fas fa-phone"></i> Get Help
+                </button>
+                <div class="options-wrapper">
+                    <button class="btn btn-secondary" id="optionsBtn">
+                        <i class="fas fa-ellipsis-v"></i> Options
+                    </button>
+                    <div class="options-dropdown" id="optionsDropdown">
+                        <a href="#services" class="dropdown-item">
+                            <i class="fas fa-concierge-bell"></i> Services
+                        </a>
+                        <a href="#map" class="dropdown-item">
+                            <i class="fas fa-map"></i> Find Locations
+                        </a>
+                        <a href="#emergency" class="dropdown-item">
+                            <i class="fas fa-phone-volume"></i> Emergency Numbers
+                        </a>
+                        <a href="#about" class="dropdown-item">
+                            <i class="fas fa-info-circle"></i> About Us
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title">24/7 Emergency Roadside Assistance</h1>
+            <p class="hero-subtitle">Fast, Reliable, Professional Care When You Need It Most</p>
+            <div class="promises">
+                <div class="promise-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Quick Response</h3>
+                    <p>Average arrival time: 15-20 minutes</p>
+                </div>
+                <div class="promise-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>100% Safe</h3>
+                    <p>Verified &amp; trained professionals</p>
+                </div>
+                <div class="promise-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Fair Pricing</h3>
+                    <p>Transparent, no hidden charges</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadside Services -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-car"></i> Roadside Services
+            </h2>
+            <div class="services-grid">
+                <div class="service-card" data-color="#F59E0B">
+                    <div class="service-icon" style="background: rgba(245, 158, 11, 0.1); color: #F59E0B;">
+                        <i class="fas fa-car-battery"></i>
+                    </div>
+                    <h3>Emergency Battery Service</h3>
+                    <p class="service-desc">Professional jump start service with battery assessment</p>
+                    <div class="service-meta">
+                        <span class="price">₹299</span>
+                        <span class="time"><i class="fas fa-clock"></i> 15-20 min</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card" data-color="#EF4444">
+                    <div class="service-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <h3>Tire Assistance &amp; Repair</h3>
+                    <p class="service-desc">Quick tire change and repair services at your location</p>
+                    <div class="service-meta">
+                        <span class="price">₹399</span>
+                        <span class="time"><i class="fas fa-clock"></i> 20-30 min</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card" data-color="#10B981">
+                    <div class="service-icon" style="background: rgba(16, 185, 129, 0.1); color: #10B981;">
+                        <i class="fas fa-gas-pump"></i>
+                    </div>
+                    <h3>Emergency Fuel Delivery</h3>
+                    <p class="service-desc">Fast fuel delivery service to get you back on the road</p>
+                    <div class="service-meta">
+                        <span class="price">₹199</span>
+                        <span class="time"><i class="fas fa-clock"></i> 15-25 min</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card" data-color="#3B82F6">
+                    <div class="service-icon" style="background: rgba(59, 130, 246, 0.1); color: #3B82F6;">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Professional Towing Service</h3>
+                    <p class="service-desc">Safe and reliable towing to your preferred location</p>
+                    <div class="service-meta">
+                        <span class="price">₹12/km</span>
+                        <span class="time"><i class="fas fa-clock"></i> 30-45 min</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Services -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-heartbeat"></i> Medical Services
+            </h2>
+            <div class="services-grid">
+                <div class="service-card" data-color="#EF4444">
+                    <div class="service-icon" style="background: rgba(239, 68, 68, 0.1); color: #EF4444;">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3>Private Ambulance Service</h3>
+                    <p class="service-desc">Fully equipped ambulance with trained paramedics</p>
+                    <div class="service-meta">
+                        <span class="price">₹1299</span>
+                        <span class="time"><i class="fas fa-clock"></i> 8-15 min</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card" data-color="#059669">
+                    <div class="service-icon" style="background: rgba(5, 150, 105, 0.1); color: #059669;">
+                        <i class="fas fa-stethoscope"></i>
+                    </div>
+                    <h3>Emergency Doctor Consultation</h3>
+                    <p class="service-desc">On-site medical consultation by qualified doctors</p>
+                    <div class="service-meta">
+                        <span class="price">₹1599</span>
+                        <span class="time"><i class="fas fa-clock"></i> 15-30 min</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accident Services -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-exclamation-triangle"></i> Accident Management
+            </h2>
+            <div class="services-grid">
+                <div class="service-card featured" data-color="#F59E0B">
+                    <div class="service-icon" style="background: rgba(245, 158, 11, 0.1); color: #F59E0B;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>Complete Accident Management</h3>
+                    <p class="service-desc">Full accident support including police coordination, medical care, and vehicle towing</p>
+                    <div class="service-meta">
+                        <span class="price">₹1999</span>
+                        <span class="time"><i class="fas fa-clock"></i> 15-25 min</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicle Rental Services -->
+    <section class="services-section rental-section">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-car-side"></i> Vehicle Rental Services
+            </h2>
+            <p class="section-subtitle">Choose from our wide range of vehicles for your journey</p>
+            
+            <!-- Bikes -->
+            <h3 class="category-title">🏍️ Bikes</h3>
+            <div class="services-grid">
+                <div class="service-card rental-card" data-vehicle-id="bike_std" data-price="500" data-type="rental">
+                    <div class="vehicle-emoji">🏍️</div>
+                    <h3>Standard Bike</h3>
+                    <p class="service-desc">Fuel efficient • Easy parking • Manual transmission</p>
+                    <div class="rental-meta">
+                        <span class="price">₹500/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 2 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card rental-card" data-vehicle-id="bike_prem" data-price="800" data-type="rental">
+                    <div class="vehicle-emoji">🏍️</div>
+                    <h3>Premium Bike</h3>
+                    <p class="service-desc">Modern features • Automatic • Better comfort</p>
+                    <div class="rental-meta">
+                        <span class="price">₹800/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 2 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Cars -->
+            <h3 class="category-title">🚗 Cars</h3>
+            <div class="services-grid">
+                <div class="service-card rental-card" data-vehicle-id="car_eco" data-price="1200" data-type="rental">
+                    <div class="vehicle-emoji">🚗</div>
+                    <h3>Economy Car</h3>
+                    <p class="service-desc">Fuel efficient • Perfect for city • Manual transmission</p>
+                    <div class="rental-meta">
+                        <span class="price">₹1200/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 4 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card rental-card" data-vehicle-id="car_std" data-price="1800" data-type="rental">
+                    <div class="vehicle-emoji">🚗</div>
+                    <h3>Standard Car</h3>
+                    <p class="service-desc">Air conditioning • Power steering • Good mileage</p>
+                    <div class="rental-meta">
+                        <span class="price">₹1800/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 5 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card rental-card" data-vehicle-id="car_prem" data-price="2500" data-type="rental">
+                    <div class="vehicle-emoji">🚗</div>
+                    <h3>Premium Car</h3>
+                    <p class="service-desc">Luxury interior • Advanced features • Premium comfort</p>
+                    <div class="rental-meta">
+                        <span class="price">₹2500/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 5 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+            </div>
+
+            <!-- SUVs -->
+            <h3 class="category-title">🚙 SUVs</h3>
+            <div class="services-grid">
+                <div class="service-card rental-card" data-vehicle-id="suv_std" data-price="2800" data-type="rental">
+                    <div class="vehicle-emoji">🚙</div>
+                    <h3>Standard SUV</h3>
+                    <p class="service-desc">Spacious • Off-road capable • Good ground clearance</p>
+                    <div class="rental-meta">
+                        <span class="price">₹2800/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 7 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card rental-card" data-vehicle-id="suv_prem" data-price="4000" data-type="rental">
+                    <div class="vehicle-emoji">🚙</div>
+                    <h3>Premium SUV</h3>
+                    <p class="service-desc">Luxury features • All-terrain • Premium comfort</p>
+                    <div class="rental-meta">
+                        <span class="price">₹4000/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 7 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card rental-card" data-vehicle-id="suv_lux" data-price="5500" data-type="rental">
+                    <div class="vehicle-emoji">🚙</div>
+                    <h3>Luxury SUV</h3>
+                    <p class="service-desc">Top-tier luxury • Latest technology • Premium experience</p>
+                    <div class="rental-meta">
+                        <span class="price">₹5500/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 7 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Vans -->
+            <h3 class="category-title">🚐 Vans</h3>
+            <div class="services-grid">
+                <div class="service-card rental-card" data-vehicle-id="van_7" data-price="2200" data-type="rental">
+                    <div class="vehicle-emoji">🚐</div>
+                    <h3>7-Seater Van</h3>
+                    <p class="service-desc">Comfortable seating • Air conditioning • Spacious interior</p>
+                    <div class="rental-meta">
+                        <span class="price">₹2200/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 7 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+                <div class="service-card rental-card" data-vehicle-id="van_12" data-price="3500" data-type="rental">
+                    <div class="vehicle-emoji">🚐</div>
+                    <h3>12-Seater Van</h3>
+                    <p class="service-desc">Large capacity • Comfortable for groups • Professional service</p>
+                    <div class="rental-meta">
+                        <span class="price">₹3500/day</span>
+                        <span class="capacity"><i class="fas fa-users"></i> 12 seats</span>
+                    </div>
+                    <button class="btn btn-book">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section class="map-section" id="map">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-map-marked-alt"></i> Find Nearby Locations
+            </h2>
+            <div class="map-container">
+                <div class="map-sidebar">
+                    <h3>Filter Locations</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-globe"></i> All
+                        </button>
+                        <button class="filter-btn" data-filter="hospital">
+                            <i class="fas fa-hospital"></i> Hospitals
+                        </button>
+                        <button class="filter-btn" data-filter="police">
+                            <i class="fas fa-shield-alt"></i> Police
+                        </button>
+                        <button class="filter-btn" data-filter="fuel">
+                            <i class="fas fa-gas-pump"></i> Fuel Stations
+                        </button>
+                    </div>
+                    <div class="locations-list" id="locationsList"></div>
+                </div>
+                <div class="map-wrapper">
+                    <div id="mapDiv"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contacts -->
+    <section class="emergency-section" id="emergency">
+        <div class="container">
+            <h2 class="section-title">
+                <i class="fas fa-phone-volume"></i> Emergency Contact Numbers
+            </h2>
+            <div class="emergency-grid">
+                <a href="tel:112" class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <h3>112</h3>
+                    <p class="emergency-name">National Emergency</p>
+                    <p class="emergency-desc">Police, Fire, Medical</p>
+                </a>
+                <a href="tel:100" class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>100</h3>
+                    <p class="emergency-name">Police Emergency</p>
+                    <p class="emergency-desc">Direct police line</p>
+                </a>
+                <a href="tel:101" class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>101</h3>
+                    <p class="emergency-name">Fire &amp; Rescue</p>
+                    <p class="emergency-desc">Fire emergency services</p>
+                </a>
+                <a href="tel:108" class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <h3>108</h3>
+                    <p class="emergency-name">Medical Emergency</p>
+                    <p class="emergency-desc">Government ambulance</p>
+                </a>
+                <a href="tel:1091" class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>1091</h3>
+                    <p class="emergency-name">Women Safety</p>
+                    <p class="emergency-desc">Women protection services</p>
+                </a>
+                <a href="tel:1098" class="emergency-card">
+                    <div class="emergency-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>1098</h3>
+                    <p class="emergency-name">Child Helpline</p>
+                    <p class="emergency-desc">Child welfare services</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee-section" id="about">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="guarantee-text">
+                    <h2>100% Satisfaction Guarantee</h2>
+                    <p>We stand behind our services with a complete satisfaction guarantee. If you're not happy with our service, we'll make it right or refund your payment. Your safety and satisfaction are our top priorities.</p>
+                    <div class="guarantee-features">
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Licensed Professionals</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>24/7 Availability</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Transparent Pricing</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Quick Response Time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-car-crash"></i> RoadSide Care</h3>
+                    <p>Your trusted partner for 24/7 emergency roadside assistance and medical services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#map">Locations</a></li>
+                        <li><a href="#emergency">Emergency Numbers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> 1800-ROADSIDE</p>
+                    <p><i class="fas fa-envelope"></i> help@roadsidecare.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RoadSide Care. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-phone-alt"></i> Get Help Now</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Select the type of emergency assistance you need:</p>
+                <div class="help-options">
+                    <button class="help-option" onclick="window.location.href='tel:112'">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Emergency 112</span>
+                    </button>
+                    <button class="help-option" onclick="window.location.href='#services'">
+                        <i class="fas fa-car"></i>
+                        <span>Roadside Help</span>
+                    </button>
+                    <button class="help-option" onclick="window.location.href='#services'">
+                        <i class="fas fa-ambulance"></i>
+                        <span>Medical Help</span>
+                    </button>
+                    <button class="help-option" onclick="window.location.href='tel:100'">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Police 100</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content booking-modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-check-circle"></i> Booking Confirmation</h2>
+                <button class="modal-close" id="closeBookingModal">&times;</button>
+            </div>
+            <div class="modal-body booking-modal-body">
+                <div class="booking-layout">
+                    <div class="booking-details-section">
+                        <div class="confirmation-check">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Your booking has been confirmed!</h3>
+                        </div>
+                        
+                        <div class="booking-info-card">
+                            <h4>Booking Details</h4>
+                            <div class="info-row">
+                                <span class="label">Service:</span>
+                                <span class="value" id="bookingService">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Reference:</span>
+                                <span class="value" id="bookingRef">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Date &amp; Time:</span>
+                                <span class="value" id="bookingDateTime">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Base Fare:</span>
+                                <span class="value" id="bookingPrice">-</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label">Status:</span>
+                                <span class="value status-confirmed">Confirmed</span>
+                            </div>
+                        </div>
+
+                        <div class="eta-card">
+                            <h4><i class="fas fa-clock"></i> Driver Arrival</h4>
+                            <div class="eta-display">
+                                <div class="eta-time" id="etaDisplay">Calculating...</div>
+                                <div class="eta-label">Estimated Time</div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="progressBar"></div>
+                            </div>
+                            <div class="distance-info">
+                                <span id="distanceRemaining">-</span> remaining
+                            </div>
+                        </div>
+
+                        <div class="driver-info-card">
+                            <h4><i class="fas fa-user-circle"></i> Your Driver</h4>
+                            <div class="driver-profile">
+                                <div class="driver-avatar" id="driverAvatar">👨‍💼</div>
+                                <div class="driver-details">
+                                    <h5 id="driverName">-</h5>
+                                    <div class="driver-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span id="driverRating">-</span>
+                                        <span class="trips" id="driverTrips">- trips</span>
+                                    </div>
+                                    <div class="vehicle-info">
+                                        <span id="driverVehicle">-</span> • 
+                                        <span id="driverColor">-</span> • 
+                                        <span id="driverPlate">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="driver-actions">
+                                <a href="#" class="driver-action-btn" id="callDriver">
+                                    <i class="fas fa-phone"></i> Call Driver
+                                </a>
+                                <button class="driver-action-btn" id="messageDriver">
+                                    <i class="fas fa-comment"></i> Message
+                                </button>
+                                <button class="driver-action-btn" id="emergencyContact">
+                                    <i class="fas fa-exclamation-circle"></i> Emergency
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="tip-section">
+                            <h4><i class="fas fa-heart"></i> Add a Tip (Optional)</h4>
+                            <div class="tip-options">
+                                <button class="tip-btn" data-percent="10">10%</button>
+                                <button class="tip-btn" data-percent="15">15%</button>
+                                <button class="tip-btn" data-percent="20">20%</button>
+                                <button class="tip-btn" data-percent="0">Custom</button>
+                            </div>
+                            <div class="custom-tip-input" id="customTipInput" style="display: none;">
+                                <input type="number" id="customTipAmount" placeholder="Enter amount" min="0">
+                            </div>
+                            <div class="tip-calculation" id="tipCalculation">
+                                <div class="calc-row">
+                                    <span>Base Fare:</span>
+                                    <span id="baseFare">₹0</span>
+                                </div>
+                                <div class="calc-row" id="tipRow" style="display: none;">
+                                    <span>Tip:</span>
+                                    <span id="tipAmount">₹0</span>
+                                </div>
+                                <div class="calc-row total-row">
+                                    <span>Total:</span>
+                                    <span id="totalAmount">₹0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rewards-section">
+                            <div class="reward-badge">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="reward-text">
+                                <h5>Reward Points Earned</h5>
+                                <p class="points" id="rewardPoints">+50 points</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="animation-section">
+                        <div class="animation-container" id="animationContainer"></div>
+                        <div class="animation-status" id="animationStatus">
+                            <div class="status-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="status-text" id="statusText">Driver is on the way</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
